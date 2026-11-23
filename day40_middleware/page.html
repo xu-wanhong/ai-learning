@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CORS 实验页（3000 端口）</title>
+<style>
+  body { font-family: -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+  button { padding: 8px 16px; font-size: 15px; margin-right: 8px; }
+  pre { background: #f5f5f5; padding: 12px; border-radius: 6px; white-space: pre-wrap; min-height: 80px; }
+  .hint { color: #666; font-size: 14px; }
+  code { background: #eee; padding: 1px 5px; border-radius: 3px; }
+</style>
+
+<h3>CORS 实验页</h3>
+<p>这个页面在 <code>http://localhost:3000</code>，要调 <code>http://127.0.0.1:8000</code>。</p>
+<p class="hint">端口不同 = 跨域 = 会被浏览器的 CORS 规则检查。</p>
+
+<button onclick="call('/api/hello')">调 /api/hello</button>
+<button onclick="call('/api/data')">调 /api/data</button>
+<button onclick="call('/api/slow')">调 /api/slow</button>
+
+<pre id="out">点上面的按钮试试 →</pre>
+
+<script>
+async function call(path) {
+  const out = document.getElementById('out');
+  out.textContent = '请求中...';
+  try {
+    const r = await fetch('http://127.0.0.1:8000' + path);
+    const j = await r.json();
+    out.textContent = '✅ 成功\n\n耗时头: ' + r.headers.get('x-cost-ms') + 'ms\n\n' +
+                      JSON.stringify(j, null, 2);
+  } catch (e) {
+    out.textContent =
+      '❌ 失败\n\n' +
+      '错误信息：' + e.message + '\n\n' +
+      '原因：浏览器的 CORS 规则拦住了（服务端没返回 access-control-allow-origin）。\n' +
+      '去 Console 看完整的报错。\n\n' +
+      '注意：服务器本身是【正常返回了数据】的，只是浏览器不让这个页面读。';
+  }
+}
+</script>
