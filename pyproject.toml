@@ -8,9 +8,13 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.162.0",
     "httpx>=0.28.1",
+    "pymysql>=1.2.4",
+    "redis>=8.2.0",
     "requests>=2.34.2",
+    "sqlalchemy>=2.1.9",
     "uvicorn[standard]>=0.54.0",
 ]
 
@@ -18,7 +22,7 @@ dependencies = [
 ai-learning = "ai_learning:main"
 
 [[tool.uv.index]]
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+url = "https://pypi.org/simple"
 default = true
 
 [build-system]
