@@ -6,4 +6,4 @@ from sqlalchemy.orm import sessionmaker
 URL = "mysql+pymysql://root:__DB_PASSWORD__@127.0.0.1:3306/learn?charset=utf8mb4"
 
 engine = create_engine(URL,echo=False,pool_pre_ping=True)
-Sessionlocal = sessionmaker(bind=engine,expire_on_commit=True)
+SessionLocal = sessionmaker(bind=engine,expire_on_commit=True)
